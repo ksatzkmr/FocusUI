@@ -1,0 +1,64 @@
+<form #customerForm="ngForm" (ngSubmit)="formSubmit(customerForm)">
+    <div>
+        <label for="userName">UserName:</label>
+        <input type="text" [(ngModel)]="varUserName" name="userName" />
+    </div>
+    <div>
+        <label for="email">Email:</label>
+        <input type="text" [(ngModel)]="varEmail" name="email" />
+    </div>
+    <div>
+        <input type="submit" value="send" />
+    </div>
+</form>
+<br />
+
+<form #customerForm1="ngForm" (ngSubmit)="formSubmitForViewChild()">
+    <div>
+        <label for="userName">UserName:</label>
+        <input type="text" [(ngModel)]="varUserName" name="userName" />
+    </div>
+    <div>
+        <label for="email">Email:</label>
+        <input type="text" [(ngModel)]="varEmail" name="email" />
+    </div>
+    <div>
+        <input type="submit" value="send" />
+    </div>
+</form>
+<br />
+
+<form [formGroup]="formGroup" (ngSubmit)="formSubmitForReactiveForm()">
+    <div>
+        <label for="userName">UserName:</label>
+        <input type="text" formControlName="formUserName" name="userName" />
+    </div>
+    <div>
+        <label for="email">Email:</label>
+        <input type="text" formControlName="formEmail" name="email" />
+    </div>
+    <div>
+        <input type="submit" value="send" />
+    </div>
+</form>
+<br />
+
+<form [formGroup]="fbFormGroup" (ngSubmit)="formSubmitForReactiveFormBuilder()">
+    <div>
+        <label for="userName">UserName:</label>
+        <input type="text" formControlName="fbUserName" name="userName" />
+    </div>
+    <div>
+        <label for="email">Email:</label>
+        <input type="text" formControlName="fbEmail" name="email" />
+    </div>
+    <div>
+        <input type="submit" value="send" />
+    </div>
+</form>
+
+
+<nav>
+    <a routerLink="customer-widget">RouteToCustomer-Widget</a>
+</nav>
+<router-outlet></router-outlet>

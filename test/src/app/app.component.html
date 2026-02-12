@@ -1,0 +1,32 @@
+
+
+<p>App is working fine!</p>
+<br />
+<button (click)="showChildComponent()">Show Child Component</button>
+<button (click)="hideChildComponent()">Hide Child Component</button>
+<button (click)="navigateToCustomer()">Navigate to Customer Page</button>
+<button (click)="logIn()">Log In</button>
+<br />
+<br />
+
+<div *ngIf="varShowChildComponent">
+    <button [disabled]="enableButton" (click)="showMessage()">Click this button to show pop up</button>
+    <br />
+    <span>{{parentVarGetData}}</span>
+    <br />
+
+    <app-product [childVarProduct]="parentVarProduct"
+                 (childVarEvent)="getData($event)"></app-product>
+    <br />
+</div>
+
+
+<!--Below router template should not be deleted-->
+<!--Need to understand what is router-outlet is all about-->
+<!-- router-outlet is used for routing
+  <router-outlet> with ngComponentOutlet
+  router-outlet is controlled by the router (URL-driven).
+  ngComponentOutlet lets you dynamically render a component programmatically (not tied to routing).
+  -->
+<router-outlet />
+

@@ -1,0 +1,30 @@
+<button (click)="passData('button1')">MyButton</button>
+<br />
+
+<span>{{childVarProduct}}</span>
+<br />
+
+<div *ngFor="let fruit of fruitDetails; index as i">
+    <span *ngIf="fruit.available">
+        {{(i +1) + " " + fruit.name + "price is " + fruit.price}}
+    </span>
+</div>
+<br />
+
+<div *ngFor="let fruit of fruits; index as i">
+    {{(i +1) + " " + fruit}}
+</div>
+<br />
+
+<!--here paginate function is from ngx-pagination package which contains itemsPerPage and currentPage properties. -->
+<li *ngFor="let item of varRandomNumber50 | paginate:{itemsPerPage: rowCount.toString(), currentPage:page.toString()}">
+    Product Number: {{item | classify}} is in stock.
+</li>
+<pagination-controls (pageChange)="pageChanged($event)"></pagination-controls>
+
+<br />
+<li *ngFor="let item of varTodos | paginate:{itemsPerPage: rowCount.toString(), currentPage:page.toString()}">
+  User {{item.id}} has task of {{item.title}} and status is {{item.completed}}
+</li>
+<pagination-controls (pageChange)="pageChanged($event)"></pagination-controls>
+
