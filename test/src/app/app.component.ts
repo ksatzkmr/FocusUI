@@ -4,6 +4,7 @@ import { ProductComponent } from './product/product.component';
 import { CommonModule } from '@angular/common';
 import { CustomerComponent } from './customer/customer.component';
 import { ProfileService } from './profile.service';
+import { UsersComponent } from './users/users.component';
 
 @Component({
   selector: 'app-root',
@@ -11,7 +12,8 @@ import { ProfileService } from './profile.service';
   imports: [RouterOutlet,
     ProductComponent,
     CustomerComponent,
-    CommonModule],
+    CommonModule,
+    UsersComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
   //providers: [ProfileService]

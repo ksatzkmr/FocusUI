@@ -4,6 +4,7 @@ import { authGuard } from './auth.guard';
 import { ProductComponent } from './product/product.component';
 import { CustomerWidgetComponent } from './customer-widget/customer-widget.component';
 import { sampleResolver } from './sample.resolver';
+import { UsersComponent } from './users/users.component';
 
 export const routes: Routes = [
   {     
@@ -11,6 +12,11 @@ export const routes: Routes = [
     canActivate: [authGuard],
     component: ProductComponent,
     pathMatch: "full", 
+  },
+  {
+    path: "users",    
+    component: UsersComponent,
+    pathMatch: "full",
   },
   {
     path: "customer",

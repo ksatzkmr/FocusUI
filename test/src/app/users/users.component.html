@@ -1,0 +1,32 @@
+<section style="padding:1rem">
+    <h2 style="margin:0 0 .5rem">Users</h2>
+
+    <div style="margin: .5rem 0;">
+        <input type="search"
+               placeholder="Search by name or email"
+               (input)="onSearch($event)" />
+        <!--The Refresh button re-triggers the fetch.-->
+        <button (click)="fetchUsers()" style="margin-left:.5rem">Refresh</button>
+    </div>
+
+    <div *ngIf="loading()">Loading…</div>
+    <div *ngIf="error()" style="color:#b00020">{{ error() }}</div>
+
+    <ul *ngIf="!loading() && !error()">
+        <!-- Signals in templates are called like functions: loading(), error(), filteredUsers().-->
+        <!-- Shows:
+            Loading text while fetching.
+            Error text if there’s an error.
+            Otherwise, the filtered list of users.
+            If the filtered list is empty, shows “No users found.”-->
+        <!-- trackBy: trackById improves re-rendering performance.-->
+
+        <li *ngFor="let u of filteredUsers(); trackBy: trackById">
+            <strong>{{ u.name }}</strong> — <small>{{ u.emailId }}</small>
+        </li>
+    </ul>
+
+    <p *ngIf="!loading() && !error() && filteredUsers().length === 0">
+        No users found.
+    </p>
+</section>
